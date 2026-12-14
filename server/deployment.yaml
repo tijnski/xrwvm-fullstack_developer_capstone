@@ -14,14 +14,13 @@ spec:
       labels:
         app: backend
     spec:
-      hostAliases:
-        - ip: "127.0.0.1"
-          hostnames:
-            - "mongo_db"
       containers:
         - name: nodeapp
           image: us.icr.io/sn-labs-th241/nodeapp:latest
           imagePullPolicy: Always
+          env:
+            - name: MONGO_HOST
+              value: "localhost"
           ports:
             - containerPort: 3030
         - name: mongo
