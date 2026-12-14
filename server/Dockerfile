@@ -1,10 +1,3 @@
-FROM node:18-alpine AS frontend
-WORKDIR /frontend
-COPY frontend/package*.json ./
-RUN npm install
-COPY frontend/ ./
-RUN npm run build
-
 FROM python:3.12-slim-bookworm
 
 ENV PYTHONDONTWRITEBYTECODE 1
@@ -16,8 +9,8 @@ WORKDIR $APP
 COPY requirements.txt $APP
 RUN pip3 install -r requirements.txt
 
+# The React frontend is built beforehand with npm run build (frontend/build)
 COPY . $APP
-COPY --from=frontend /frontend/build $APP/frontend/build
 
 EXPOSE 8000
 
